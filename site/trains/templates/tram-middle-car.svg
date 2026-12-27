@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 150">
+<!-- guides (ignored by the game): rails top y126, wheels stand on y120, floor y112, usual roof y42. Delete or keep, the game drops id="guide". -->
+<g id="guide" fill="none" stroke="#ff00ff" stroke-width="1" opacity=".6"><path d="M0 126H140" stroke-width="2"/><path d="M0 120H140" stroke-dasharray="4 4"/><path d="M0 112H140" stroke-dasharray="2 4"/><path d="M0 42H140" stroke-dasharray="4 4"/><path d="M0 0V150M140 0V150"/></g>
+<!-- SNDT middle car: 150 high, rails at y 126, cab faces left. LINE = the line's colour; rects with id "win..." are windows. -->
+<defs>
+<clipPath id="bmm">
+<path d="M0 112V46H140V112z"/>
+</clipPath>
+</defs>
+<path d="M54 49l16-21 16 21M48 27h44" stroke="#aab1b8" stroke-width="2.500" fill="none"/>
+<path d="M0 112V46H140V112z" fill="#e9ebed"/>
+<g clip-path="url(#bmm)">
+<rect x="0" y="92" width="140" height="20" fill="rgb(168,169,171)"/>
+<rect x="0" y="92" width="140" height="9" fill="LINE"/>
+</g>
+<rect id="win20" x="12" y="54" width="17.3" height="26" rx="3" fill="#15222e"/>
+<rect x="35.3" y="52" width="20" height="54" fill="LINE"/>
+<rect x="37.3" y="56" width="7" height="27" fill="#15222e"/>
+<rect x="46.3" y="56" width="7" height="27" fill="#15222e"/>
+<path d="M45.3 52v54" stroke="rgb(0,0,0)" stroke-width="1"/>
+<rect id="win21" x="61.3" y="54" width="17.3" height="26" rx="3" fill="#15222e"/>
+<rect x="84.7" y="52" width="20" height="54" fill="LINE"/>
+<rect x="86.7" y="56" width="7" height="27" fill="#15222e"/>
+<rect x="95.7" y="56" width="7" height="27" fill="#15222e"/>
+<path d="M94.7 52v54" stroke="rgb(0,0,0)" stroke-width="1"/>
+<rect id="win22" x="110.7" y="54" width="17.3" height="26" rx="3" fill="#15222e"/>
+<rect x="9.600000000000001" y="110" width="34" height="6" rx="2" fill="#3b4046"/>
+<circle cx="16.6" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<circle cx="36.6" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<rect x="99.19999999999999" y="110" width="34" height="6" rx="2" fill="#3b4046"/>
+<circle cx="106.19999999999999" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<circle cx="126.19999999999999" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+</svg>

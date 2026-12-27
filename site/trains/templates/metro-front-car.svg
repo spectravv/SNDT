@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 150">
+<!-- guides (ignored by the game): rails top y126, wheels stand on y120, floor y112, usual roof y42. Delete or keep, the game drops id="guide". -->
+<g id="guide" fill="none" stroke="#ff00ff" stroke-width="1" opacity=".6"><path d="M0 126H214" stroke-width="2"/><path d="M0 120H214" stroke-dasharray="4 4"/><path d="M0 112H214" stroke-dasharray="2 4"/><path d="M0 42H214" stroke-dasharray="4 4"/><path d="M0 0V150M214 0V150"/></g>
+<!-- SNDT cab car: 150 high, rails at y 126, cab faces left. LINE = the line's colour; rects with id "win..." are windows. -->
+<defs>
+<clipPath id="bcc">
+<path d="M0 112V66q2-24 26-24H214V112z"/>
+</clipPath>
+</defs>
+<rect x="88" y="36" width="54" height="10" rx="2" fill="#8b9299"/>
+<path d="M0 112V66q2-24 26-24H214V112z" fill="#e9ebed"/>
+<g clip-path="url(#bcc)">
+<rect x="0" y="92" width="214" height="20" fill="rgb(168,169,171)"/>
+<rect x="0" y="92" width="214" height="9" fill="LINE"/>
+</g>
+<path d="M7 82V66q2-14 15-16h10v32z" fill="#15222e"/>
+<rect x="5" y="93" width="9" height="5" rx="2" fill="#ffe9a3"/>
+<rect id="win1" x="46" y="54" width="15" height="26" rx="3" fill="#15222e"/>
+<rect x="67" y="52" width="20" height="54" fill="LINE"/>
+<rect x="69" y="56" width="7" height="27" fill="#15222e"/>
+<rect x="78" y="56" width="7" height="27" fill="#15222e"/>
+<path d="M77 52v54" stroke="rgb(0,0,0)" stroke-width="1"/>
+<rect id="win2" x="93" y="54" width="15" height="26" rx="3" fill="#15222e"/>
+<rect x="114" y="52" width="20" height="54" fill="LINE"/>
+<rect x="116" y="56" width="7" height="27" fill="#15222e"/>
+<rect x="125" y="56" width="7" height="27" fill="#15222e"/>
+<path d="M124 52v54" stroke="rgb(0,0,0)" stroke-width="1"/>
+<rect id="win3" x="140" y="54" width="15" height="26" rx="3" fill="#15222e"/>
+<rect x="161" y="52" width="20" height="54" fill="LINE"/>
+<rect x="163" y="56" width="7" height="27" fill="#15222e"/>
+<rect x="172" y="56" width="7" height="27" fill="#15222e"/>
+<path d="M171 52v54" stroke="rgb(0,0,0)" stroke-width="1"/>
+<rect id="win4" x="187" y="54" width="15" height="26" rx="3" fill="#15222e"/>
+<rect x="25.800000000000004" y="110" width="34" height="6" rx="2" fill="#3b4046"/>
+<circle cx="32.800000000000004" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<circle cx="52.800000000000004" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<rect x="160.62" y="110" width="34" height="6" rx="2" fill="#3b4046"/>
+<circle cx="167.62" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<circle cx="187.62" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+</svg>

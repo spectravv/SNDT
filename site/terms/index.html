@@ -2,67 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SNDT terms</title>
 <meta name="description" content="The rules for using SNDT, its licence, and what happens to what you contribute.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%230b0b0b' stroke-width='1.8'/%3E%3C/svg%3E">
+<!--site:head-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23232322'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%23232322' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#efede7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1b" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('sndt:theme')==='dark'?'dark':'light',r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.setAttribute('data-dark','')}catch(e){}</script>
+<script src="/site.js" defer></script>
+<!--/site:head-->
 <style>
-:root{--paper:#efede7;--ink:#0b0b0b;--muted:#55524c;--red:#e61919;--line:#0b0b0b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--ink:#efede7;--muted:#a8a49c;--line:#efede7}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
-a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:28px;text-decoration:none}
-.top svg{width:32px;height:32px}
-.top b{font:24px/1 'Archivo Black',sans-serif;letter-spacing:-.04em}
-h1{font:clamp(30px,6vw,44px)/1.05 'Archivo Black',sans-serif;letter-spacing:-.03em;margin:0 0 6px}
-h2{font:20px/1.2 'Archivo Black',sans-serif;letter-spacing:-.02em;margin:34px 0 8px;padding-top:14px;border-top:3px solid var(--line)}
-.sub{color:var(--muted);margin:0 0 20px}
-.lead{font-size:18px}
-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
-th{font-weight:700}
-ul{padding-left:20px}
-li{margin:4px 0}
-.box{border:2px solid var(--line);padding:12px 14px;margin:14px 0}
+.rules{display:flex;flex-direction:column;gap:8px;margin:4px 0 16px}
+.rules>div{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--hairbg);border-radius:10px}
+.rules>div>span:last-child{padding-top:4px}
+.doc a{font-weight:600}
 </style>
 </head>
 <body>
-<main>
-<a class="top" href="/" aria-label="SNDT home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0b0b0b"/><path d="M5 21H12L20 13H28" fill="none" stroke="#efede7" stroke-width="3.2"/><path d="M5 17V25" stroke="#efede7" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="#e61919" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="#efede7" stroke="#0b0b0b" stroke-width="1.8"/></svg><b>SNDT</b></a>
-<h1>Terms</h1>
-<p class="sub">Last updated 21 November 2026</p>
-
-<p class="lead">SNDT is free to use. The editor is open source, your maps are yours, and anything you contribute stays credited to you. This page explains the few rules that come with that.</p>
-
-<h2>Using SNDT</h2>
+<!--site:top--><header class="tb"><div class="wrap tbi"><a class="fl logo in" href="/" aria-label="SNDT home page" title="Home page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--accent)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg><span class="wm" aria-hidden="true">SNDT</span></a><nav class="fl navp in d1" aria-label="Site"><a class="nl" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nl" href="/handbook/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Handbook</span></a><a class="nl" href="/changelog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changelog</span></a><a class="nl" href="/trains/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"/></svg><span>Trains</span></a></nav><div class="sp"></div><div class="fl acts in d2"><button class="ib" id="themeBtn" type="button" aria-label="Dark mode" aria-pressed="false" title="Light or dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ib menu-b" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="btn red" id="openApp" href="/app/" aria-label="Open the editor"><span>Open the editor</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></header><nav class="fl mnav" id="mnav" aria-label="Site"><a class="nl" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nl" href="/handbook/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Handbook</span></a><a class="nl" href="/changelog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changelog</span></a><a class="nl" href="/trains/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"/></svg><span>Trains</span></a></nav><!--/site:top-->
+<main class="wrap">
+<div class="phead">
+<span class="kick in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Terms</span>
+<h1 class="hero-h in d1">Terms.</h1>
+<p class="lede in d2" style="max-width:58ch">SNDT is free to use. The editor is open source, your maps are yours, and anything you contribute stays credited to you. This page explains the few rules that come with that.</p>
+<span class="chip in d3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg>Last updated 21 November 2026</span>
+</div>
+<div class="glance"><div class="fl sm lift in d2"><span class="tile sm red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg></span><div><b>Free to use</b><span>For anything, commercial work included.</span></div></div><div class="fl sm lift in d3"><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><div><b>Your maps are yours</b><span>SNDT claims no rights to them.</span></div></div><div class="fl sm lift in d4"><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><div><b>Open source</b><span>The editor is AGPL-3.0, on GitHub.</span></div></div></div>
+<div class="cols">
+<aside class="in d3"><div class="fl rail" data-spy><div class="hd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>On this page</div><nav aria-label="On this page"><a class="ri" href="#using-sndt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg><span>Using SNDT</span></a><a class="ri" href="#your-maps"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span>Your maps</span></a><a class="ri" href="#gallery-rules"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><span>Gallery rules</span></a><a class="ri" href="#the-licence"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>The licence</span></a><a class="ri" href="#contributing-translations-and-code"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg><span>Contributing translations and code</span></a><a class="ri" href="#changes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changes</span></a></nav>
+<div style="padding:6px;border-top:2px solid var(--hairbg)"><a class="ri" href="/privacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Privacy</span><span class="n"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></aside>
+<article class="fl doc prose main in d4">
+<section id="using-sndt"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg></span>Using SNDT</h2>
 <p>You can use SNDT on sndt.cc for anything you like, including maps for commercial work, without paying or asking. SNDT is offered as it is: it's made with care, but there's no guarantee it is free of bugs or that the site is always online, so keep your own copies (export) of maps that matter to you.</p>
-
-<h2>Your maps</h2>
+</section>
+<section id="your-maps"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span>Your maps</h2>
 <p>Maps you make belong to you. SNDT doesn't claim any rights to them. When you share a map with a link or put it in the gallery, you let SNDT store and show it (with a picture and your nickname) so others can open it, until you make it private again or delete it. See the <a href="/privacy">privacy page</a> for what is stored.</p>
-
-<h2>Gallery rules</h2>
-<ul>
-<li>Only share maps you made or have the right to share.</li>
-<li>No hateful, sexual, violent or harassing content, and no personal information about other people.</li>
-<li>Don't use official logos or present a map as an official map of a real transit operator.</li>
-</ul>
+</section>
+<section id="gallery-rules"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span>Gallery rules</h2>
+<div class="rules"><div><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span>Only share maps you made or have the right to share.</span></div><div><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18 12 18c1.6 0 3-.4 4.3-1"/></svg></span><span>No hateful, sexual, violent or harassing content, and no personal information about other people.</span></div><div><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></span><span>Don't use official logos or present a map as an official map of a real transit operator.</span></div></div>
 <p>Maps that break these rules can be taken out of the gallery, and accounts that keep breaking them can be closed.</p>
-
-<h2>The licence</h2>
+</section>
+<section id="the-licence"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>The licence</h2>
 <p>SNDT's editor is open source under the <a href="https://github.com/spectravv/SNDT/blob/main/LICENSE" rel="noopener">GNU AGPL-3.0</a>. The code is on <a href="https://github.com/spectravv/SNDT" rel="noopener">GitHub</a>. Fonts that come with SNDT are under their own free licences (SIL Open Font License), kept next to the font files.</p>
 <p>SNDT's author also uses the same code in other versions of SNDT, including paid ones (such as a planned Steam version), which may not be open source. The editor on sndt.cc stays free.</p>
-
-<h2>Contributing translations and code</h2>
-<div class="box">By sending a contribution (a translation on <a href="https://crowdin.com/project/sndt-cc" rel="noopener">Crowdin</a>, a pull request or a patch), you agree that it's your own work, that it is published under the AGPL-3.0 like the rest of SNDT, and that SNDT's author may also use, change and distribute it in any version of SNDT, under any licence, including paid and closed-source ones. You keep the copyright, and translators are credited in the app.</div>
+</section>
+<section id="contributing-translations-and-code"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg></span>Contributing translations and code</h2>
+<div class="box"><span class="tile sm red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg></span><div>By sending a contribution (a translation on <a href="https://crowdin.com/project/sndt-cc" rel="noopener">Crowdin</a>, a pull request or a patch), you agree that it's your own work, that it is published under the AGPL-3.0 like the rest of SNDT, and that SNDT's author may also use, change and distribute it in any version of SNDT, under any licence, including paid and closed-source ones. You keep the copyright, and translators are credited in the app.</div></div>
 <p>The full wording is in <a href="https://github.com/spectravv/SNDT/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a>. If you translated before these terms were added, you'll be asked for your OK before your work is used outside the free version.</p>
-
-<h2>Changes</h2>
+</section>
+<section id="changes"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg></span>Changes</h2>
 <p>If this page changes in a way that matters, the change will be announced in SNDT's release notes and on Discord. Questions? Ask on the <a href="https://discord.gg/jTycUK7Uvs" rel="noopener">SNDT Discord</a>.</p>
+</section>
+</article>
+</div>
 </main>
+<!--site:foot--><div class="wrap"><footer class="fl foot rise"><a class="logo" href="/" aria-label="SNDT home page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--accent)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg></a><div><b style="font-size:13px">SNDT</b><br><small>v1.1.0.1 · free and open source · AGPL-3.0</small></div><div class="sp"></div><nav class="flinks" aria-label="More"><a href="/privacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Privacy</a><a href="/terms"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Terms</a><a href="https://discord.gg/jTycUK7Uvs" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discord</a><a href="https://github.com/spectravv/SNDT" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>GitHub</a><a href="https://crowdin.com/project/sndt-cc" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>Translate</a><a href="https://ko-fi.com/spectra_vv" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Ko-fi</a></nav></footer></div><!--/site:foot-->
 </body>
 </html>

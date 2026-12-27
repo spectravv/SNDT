@@ -1,0 +1,189 @@
+/* SNDT website: the look of the editor (floating cards, hard shadows, dotted paper, JetBrains Mono for the interface,
+   Archivo Black for headings, Figtree for reading). Shared by the home page, handbook, changelog, privacy, terms and trains pages.
+   Light and dark follow the editor's own setting (localStorage sndt:theme), light by default. */
+:root{
+  --paper:#efede7;--field:#f8f7f3;--ink:#232322;--muted:#55524c;--hair:#b9b5ab;--hairbg:#e3e0d8;--accent:#e61919;--on-accent:#fff;
+  --water:#a9d4ee;--park:#bfe3b0;
+  --r:12px;--out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --font-display:'Archivo Black','Arial Black',Impact,sans-serif;--font-ui:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--font-body:Figtree,'Segoe UI',system-ui,sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c1c1b;--field:#252524;--ink:#ebeae6;--muted:#a8a49c;--hair:#45443f;--hairbg:#31302d;--water:#2b4a5e;--park:#2f4a2c;color-scheme:dark}}
+:root[data-theme="dark"]{--edge:#d8d6d0;--sh:#d8d6d0;--paper:#1c1c1b;--field:#252524;--ink:#ebeae6;--muted:#a8a49c;--hair:#45443f;--hairbg:#31302d;--water:#2b4a5e;--park:#2f4a2c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;min-height:100vh;background-color:var(--paper);background-image:radial-gradient(var(--hair) 1px,transparent 1.2px);background-size:24px 24px;color:var(--ink);font:13px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px))}
+.sp{flex:1}
+.muted{color:var(--muted)}
+
+:root{--edge:var(--ink);--sh:var(--ink)}
+/* floating cards */
+.fl{background:var(--field);border:2px solid var(--edge);border-radius:var(--r);box-shadow:4px 4px 0 var(--sh)}
+.fl.sm{box-shadow:3px 3px 0 var(--sh)}
+.lift{position:relative;top:0;left:0;transition:top .2s var(--out),left .2s var(--out),box-shadow .2s var(--out)}
+@media (hover:hover){.lift:hover{top:-2px;left:-2px;box-shadow:6px 6px 0 var(--sh)}}
+.in{animation:flIn .55s var(--out) backwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}
+@keyframes flIn{from{opacity:0;transform:translateY(-12px)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+/* cards further down rise in as they scroll into view (site.js adds .seen) */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .5s var(--out),transform .6s var(--out)}
+.rise.seen{opacity:1;transform:none}
+/* a card that both rises in and lifts on hover keeps both transitions (.rise alone used to replace .lift's, so the hover snapped) */
+.lift.rise{transition:opacity .5s var(--out),transform .6s var(--out),top .2s var(--out),left .2s var(--out),box-shadow .2s var(--out)}
+
+/* top bar */
+.tb{position:sticky;top:0;z-index:20;padding:14px 0;padding-top:max(14px,env(safe-area-inset-top,0px));pointer-events:none}
+.tbi{display:flex;align-items:center;gap:10px}
+/* page text scrolls under the bar: a paper band fades it out behind the pills */
+.tb::before{content:'';position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(var(--paper) 72%,color-mix(in srgb,var(--paper) 0%,transparent));pointer-events:none}.tbi>*{pointer-events:auto}
+.logo{width:52px;height:52px;display:grid;place-items:center;flex:none;text-decoration:none}
+.logo svg{width:44px;height:44px;border-radius:8px;display:block;transition:transform .2s var(--spring),filter .15s}
+@media (hover:hover){.logo:hover svg{filter:brightness(1.3)}}
+.logo:active svg{transform:scale(.93)}
+/* header logo with the SNDT wordmark beside the mark */
+.tb .logo{width:auto;grid-auto-flow:column;gap:10px;padding:0 16px 0 4px;color:var(--ink)}
+.logo .wm{font:22px/1 var(--font-display);letter-spacing:-.02em}
+@media (max-width:380px){.logo .wm{display:none}.tb .logo{padding:0}}
+.navp,.acts{height:52px;display:flex;align-items:center;gap:2px;padding:0 5px}
+.nl{height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .15s,transform .2s var(--spring)}
+@media (hover:hover){.nl:hover{background:var(--hairbg)}}
+.nl:active{transform:scale(.94)}
+.nl[aria-current="page"]{background:var(--ink);color:var(--field)}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:0;padding:0;background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;font:inherit;transition:background .15s,transform .2s var(--spring)}
+@media (hover:hover){.ib:hover{background:var(--hairbg)}}
+.ib:active{transform:scale(.9)}
+.ib .sun{display:none}
+:root[data-dark] .ib .sun{display:block}:root[data-dark] .ib .moon{display:none}
+.menu-b{display:none}
+.find{height:52px;flex:0 1 340px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px;transition:box-shadow .25s var(--out)}
+.find input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;outline:none}
+.find input::placeholder{color:var(--muted)}
+.find:focus-within{box-shadow:4px 4px 0 var(--sh),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.find input::-webkit-search-cancel-button{display:none}
+/* phone menu */
+.mnav{position:fixed;left:16px;right:16px;top:calc(78px + env(safe-area-inset-top,0px));z-index:19;padding:6px;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .15s,transform .2s var(--out),visibility 0s .2s}
+.mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .4s var(--spring),visibility 0s}
+.mnav .nl{height:44px}
+
+/* buttons, chips, tiles */
+.btn{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:2px solid var(--edge);border-radius:8px;background:var(--field);color:var(--ink);font:700 12.5px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s var(--spring),box-shadow .2s var(--out),background .15s}
+.btn.red{background:var(--accent);color:var(--on-accent)}
+.acts .btn{border:0}
+.btn.big{height:52px;padding:0 22px;font-size:14px;box-shadow:4px 4px 0 var(--sh)}
+@media (hover:hover){.btn.big:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}.btn:hover .go{transform:translateX(3px)}}
+.btn.big:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+.btn:not(.big):active{transform:scale(.95)}
+.btn .go{transition:transform .25s var(--spring)}
+.kick{display:inline-flex;align-items:center;gap:12px;font:700 11.5px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+/* a short piece of line ending in a stop, instead of a pill */
+.kick::before{content:'';width:34px;height:14px;flex:none;background:radial-gradient(circle at calc(100% - 7px) 50%,var(--field) 0 3.2px,var(--ink) 3.6px 6px,transparent 6.4px),linear-gradient(var(--accent),var(--accent)) left center/28px 5px no-repeat}
+.kick>svg,.kick>.dot{display:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--font-ui);color:var(--muted);text-decoration:none}
+.chip svg.i{width:15px;height:15px}
+a.chip{min-height:36px;padding:0 12px;border:2px solid var(--edge);border-radius:8px;background:var(--field);color:var(--ink);box-shadow:2px 2px 0 var(--sh)}
+.tile{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--field);flex:none;font:700 13px var(--font-ui)}
+.tile.red{background:var(--accent);color:var(--on-accent)}
+.tile.sm{width:32px;height:32px;border-radius:7px}
+.tile.sm svg.i{width:16px;height:16px}
+.hd{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--hairbg)}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:2px solid var(--edge);border-bottom-width:3px;border-radius:6px;background:var(--field);color:var(--ink);font:700 11px var(--font-ui);vertical-align:1px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;font:700 10px var(--font-ui);letter-spacing:.04em;text-transform:uppercase;vertical-align:3px;white-space:nowrap}
+.tag.s{background:var(--hairbg);color:var(--ink)}.tag.a{background:var(--ink);color:var(--field)}.tag.new{background:var(--accent);color:var(--on-accent)}
+
+/* type */
+.disp,h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.hero-h{font-size:clamp(46px,6.4vw,78px);line-height:.92}
+.sec-h{font-size:clamp(32px,4vw,48px);line-height:.95}
+.prose{font:16px/1.65 var(--font-body)}
+.prose p{margin:0 0 14px}
+.prose b,.prose strong{font-weight:700}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:22px}.prose li{margin:4px 0}
+.prose code{font:13px var(--font-ui);background:var(--hairbg);padding:1px 6px;border-radius:5px}
+.prose pre{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--ink);color:var(--field);font:12.5px/1.6 var(--font-ui);overflow:auto}
+.prose pre code{background:none;padding:0;color:inherit}
+.lede{font:18px/1.55 var(--font-body);margin:0}
+.box{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin:0 0 16px;border:2px solid var(--edge);border-radius:10px;background:var(--hairbg)}
+.box>div{min-width:0}
+.tbl{margin:4px 0 16px;border:2px solid var(--edge);border-radius:10px;overflow:auto}
+.tbl table{width:100%;border-collapse:collapse;font:15px/1.5 var(--font-body)}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px 16px;border-top:2px solid var(--hairbg)}
+.tbl th{background:var(--ink);color:var(--field);border-top:0;font:700 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
+.tbl td:first-child{font-weight:700}
+
+/* side rails (contents, versions) */
+.rail{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}
+.rail nav{padding:6px;display:flex;flex-direction:column;gap:2px}
+.ri{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:600;line-height:1.25;transition:background .2s,color .2s,transform .2s var(--spring)}
+@media (hover:hover){.ri:hover{background:var(--hairbg)}}
+.ri:active{transform:scale(.97)}
+.ri.on{background:var(--ink);color:var(--field)}
+.ri .n{margin-left:auto;font-size:11px;opacity:.6}
+.ri svg.i{width:16px;height:16px}
+
+/* page head (privacy, terms, changelog, trains) */
+.phead{padding:44px 0 28px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.glance>div{padding:18px;display:flex;gap:14px;align-items:flex-start}
+.glance b{display:block;font-size:13.5px;margin:4px 0}
+.glance b+span{font:13.5px/1.45 var(--font-body);color:var(--muted)}
+.cols{display:flex;gap:22px;align-items:flex-start}
+.cols>aside{flex:0 0 240px}
+.cols>.main{flex:1 1 auto;min-width:0}
+.doc{padding:12px 40px 36px}
+.doc section h2{display:flex;align-items:center;gap:12px;font-size:26px;line-height:1.1;margin:34px 0 14px}
+.doc section:first-child h2{margin-top:22px}
+.doc h3{font:700 13px var(--font-ui);letter-spacing:.04em;margin:22px 0 8px}
+
+/* footer */
+.foot{margin:72px 0 28px;margin-bottom:max(28px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;padding:10px;flex-wrap:wrap}
+.foot .logo{width:40px;height:40px}.foot .logo svg{width:36px;height:36px}
+.foot small{font-size:11.5px;color:var(--muted)}
+.flinks{display:flex;gap:2px;flex-wrap:wrap}
+.flinks a{height:34px;display:flex;align-items:center;gap:7px;padding:0 10px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;transition:background .15s}
+@media (hover:hover){.flinks a:hover{background:var(--hairbg)}}
+.flinks svg.i{width:15px;height:15px}
+
+/* opening cards (changelog versions): details elements animated by site.js */
+details.fold>summary{list-style:none;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .chev{transition:transform .35s var(--spring)}
+details.fold[open]>summary .chev{transform:rotate(180deg)}
+
+@media (max-width:1000px){
+  .navp{display:none}.menu-b{display:grid}
+  .cols{flex-direction:column}.cols>aside{flex:none;width:100%;position:static;max-height:none}
+  .glance{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .tb{padding:12px 0}.tbi{gap:8px}
+  .acts .btn span{display:none}.acts .btn{width:40px;padding:0}
+  .doc{padding:6px 20px 26px}
+  .cols>aside{display:none}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+
+/* background: the dot grid and a few transit lines in the side margins, drifting slower than the page (site.js) */
+:root.bgx-on body{background-image:none}
+.bgx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgx .bgd{position:absolute;left:0;right:0;top:-24px;bottom:-24px;background-image:radial-gradient(var(--hair) 1px,transparent 1.2px);background-size:24px 24px;will-change:transform}
+.bgx svg{position:absolute;left:0;top:0;will-change:transform}
+.bgx .ln{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.bgx .st{fill:var(--paper);stroke:var(--ink);stroke-width:2.6}
+.bgx svg{opacity:.5}
+:root[data-dark] .bgx svg{opacity:.4}
+
+/* theme switch: circular reveal (View Transitions) or a short cross-fade */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:background-color .38s,color .38s,border-color .38s,fill .38s,stroke .38s,box-shadow .38s!important}

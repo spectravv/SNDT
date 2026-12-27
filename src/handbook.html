@@ -6,142 +6,107 @@
 <title>SNDT Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="The SNDT handbook: every tool and setting for drawing Minecraft transit maps, with live demos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%230b0b0b' stroke-width='1.8'/%3E%3C/svg%3E">
+<!--site:head-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23232322'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%23232322' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#efede7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1b" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('sndt:theme')==='dark'?'dark':'light',r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.setAttribute('data-dark','')}catch(e){}</script>
+<script src="/site.js" defer></script>
+<!--/site:head-->
 <style>
-/* Layout: the app's own Swiss industrial print system. Fixed contents rail on the left, one reading column, live demos
-   framed like the app's canvas. Paper and carbon ink with hazard red as the only accent, square corners, visible rules. */
-:root{
-  --paper:#efede7; --paper-2:#e3e0d8; --field:#f8f7f3; --ink:#0b0b0b; --muted:#55524c; --hair:#b9b5ab; --red:#e61919; --adv:#6a2fb0;
-  --font-display:'Archivo Black','Arial Black',Impact,sans-serif;
-  --font-body:'Figtree','Segoe UI',system-ui,sans-serif;
-  --font-ui:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
-  --hard:4px 4px 0 var(--ink);
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#121212; --paper-2:#1e1e1d; --field:#1a1a19; --ink:#eaeaea; --muted:#9a978f; --hair:#3a3936; --red:#ff2a2a; --adv:#c49bff; color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#121212; --paper-2:#1e1e1d; --field:#1a1a19; --ink:#eaeaea; --muted:#9a978f; --hair:#3a3936; --red:#ff2a2a; --adv:#c49bff; color-scheme:dark}
-html{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);scroll-padding-top:70px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-body)}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
-
-/* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--paper);border-bottom:3px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
-.brand svg{width:30px;height:30px;flex:none}
-.brand b{font-family:var(--font-display);font-weight:400;font-size:24px;letter-spacing:-.05em;line-height:1}
-.brand span{font-family:var(--font-ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-left:2px solid var(--ink);padding-left:10px}
-.find{flex:1;min-width:0;max-width:360px;margin-left:auto;display:flex;align-items:center;gap:8px;height:34px;border:2px solid var(--ink);background:var(--field);padding:0 9px}
-.find svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}
-.find input{flex:1;min-width:0;width:100%;border:0;background:transparent;font:13px var(--font-ui);color:inherit;outline:none}
-.find:focus-within{outline:2px solid var(--red);outline-offset:1px}
-.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:500 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
-.btn.acc{background:var(--red);color:#fff}
-@media (hover:hover){.btn:hover{background:var(--ink);color:var(--paper)}}
-.menu-btn{display:none}
-
-/* layout */
-.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 56px)}
-nav.toc{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 56px - env(safe-area-inset-top,0px));overflow:auto;border-right:2px solid var(--ink);padding:18px 0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));font-family:var(--font-ui);font-size:12px}
-.toc h4{margin:14px 16px 6px 0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.toc h4::before{content:"// ";color:var(--red)}
-.toc a{display:block;padding:4px 14px 4px 10px;margin-right:12px;text-decoration:none;border-left:3px solid transparent;line-height:1.35}
-.toc a.sub{padding-left:22px;color:var(--muted);font-size:11.5px}
-.toc a.on{border-left-color:var(--red);background:var(--paper-2);color:var(--ink)}
-@media (hover:hover){.toc a:hover{background:var(--paper-2)}}
-.results{display:flex;flex-direction:column;border-top:1px solid var(--hair);margin:4px 12px 10px 0}
-.results a{border-bottom:1px solid var(--hair);padding:8px 10px;border-left:0;margin:0}
-.results small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
-.results mark{background:var(--red);color:#fff}
-main{min-width:0;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-article{max-width:72ch;margin:0 auto 0 clamp(0px,4vw,56px);padding-bottom:28px;border-bottom:2px solid var(--ink);margin-bottom:40px}
-article:last-of-type{border-bottom:0}
-
-/* type */
-.kicker{font:700 10.5px var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,6vw,58px);line-height:.95;letter-spacing:-.04em;margin:8px 0 14px;text-transform:uppercase;text-wrap:balance}
-h2{font-family:var(--font-display);font-weight:400;font-size:clamp(24px,3.2vw,32px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;text-transform:uppercase;text-wrap:balance}
-h3{font:700 13px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;margin:28px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-h3::before{content:"//";color:var(--red)}
-p{margin:0 0 12px}
-.lede{font-size:18px;line-height:1.55;max-width:60ch}
-ul,ol{margin:0 0 14px;padding-left:22px}li{margin:3px 0}
-kbd{font:600 11.5px var(--font-ui);background:var(--ink);color:var(--paper);padding:1px 6px;white-space:nowrap}
-.ui{font:600 .86em var(--font-ui);border:1.5px solid var(--ink);padding:0 5px;white-space:nowrap;background:var(--field)}
-.tag{font:700 9.5px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1.5px solid currentColor;vertical-align:2px;white-space:nowrap}
-.tag.s{color:var(--muted)}.tag.a{color:var(--adv)}
-.tbl{overflow-x:auto;margin:0 0 16px;border:2px solid var(--ink)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--hair)}
-th{font:700 10.5px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;background:var(--paper-2);border-bottom:2px solid var(--ink)}
-tr:last-child td{border-bottom:0}
-td:first-child{white-space:nowrap;font-weight:600}
-.note{border-left:6px solid var(--red);background:var(--paper-2);padding:10px 14px;margin:0 0 16px;font-size:15px}
-.note b:first-child{font:700 10.5px var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-right:6px}
-.try{display:inline-flex;margin:0 0 16px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:34px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:6px 0 18px}
-.cards a{display:flex;flex-direction:column;gap:3px;border:2px solid var(--ink);padding:10px 12px;text-decoration:none;background:var(--field)}
-.cards a b{font:700 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
+/* handbook: contents card on the left, one card per article, "On this page" on the right (wide screens) */
+.hb{max-width:1400px;margin:0 auto;padding:12px max(24px,env(safe-area-inset-left,0px)) 0;display:grid;grid-template-columns:250px minmax(0,1fr) 230px;gap:22px;align-items:start}
+nav.toc{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin;padding:6px 6px 10px}
+.toc h4{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:0 10px;min-height:30px;font:700 10.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.toc h4 svg.i{width:16px;height:16px}
+.toc a{display:flex;align-items:center;min-height:30px;padding:4px 10px 4px 36px;border-radius:8px;text-decoration:none;font:600 12px/1.3 var(--font-ui);transition:background .2s,color .2s}
+@media (hover:hover){.toc a:hover{background:var(--hairbg)}}
+.toc a.on{background:var(--ink);color:var(--field)}
+.results{display:flex;flex-direction:column;gap:2px;padding:2px 0 6px}
+.results a{display:block;padding:8px 10px;min-height:0}
+.results small{display:block;color:var(--muted);font:11px/1.4 var(--font-body);margin-top:2px}
+.results a.on small,.results a:hover small{color:inherit}
+.results mark{background:var(--accent);color:var(--on-accent);border-radius:3px;padding:0 2px}
+#main{min-width:0;display:flex;flex-direction:column;gap:22px}
+article{background:var(--field);border:2px solid var(--edge);border-radius:var(--r);box-shadow:4px 4px 0 var(--sh);padding:30px 40px 30px;font:16px/1.65 var(--font-body)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:700 11.5px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
+.kicker::before{content:'';width:34px;height:14px;flex:none;background:radial-gradient(circle at calc(100% - 7px) 50%,var(--field) 0 3.2px,var(--ink) 3.6px 6px,transparent 6.4px),linear-gradient(var(--accent),var(--accent)) left center/28px 5px no-repeat}
+article h1{font-size:clamp(40px,5vw,60px);line-height:.95;margin:16px 0 14px}
+article h2{font-size:clamp(28px,3.4vw,40px);line-height:1;margin:0 0 14px}
+article h3{font:700 13px var(--font-ui);letter-spacing:.03em;margin:28px 0 10px;padding-top:18px;border-top:2px solid var(--hairbg);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+article p{margin:0 0 12px}
+article .lede{font-size:18px;line-height:1.55;max-width:62ch;margin-bottom:18px}
+article ul,article ol{margin:0 0 14px;padding-left:22px}article li{margin:5px 0}
+.ui{font:600 .84em var(--font-ui);border:1.5px solid var(--hair);border-radius:6px;padding:1px 6px;white-space:nowrap;background:var(--paper)}
+.note{display:block;border:2px solid var(--edge);border-radius:10px;background:var(--hairbg);padding:12px 16px;margin:0 0 16px;font-size:15px}
+.note b:first-child{display:block;font:700 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.note.crew-thanks{display:flex}.note.crew-thanks b:first-child{display:inline}
+.tbl{border-radius:10px}
+.tbl td:first-child{white-space:nowrap}
+.tbl table{font-size:14.5px}
+.tbl th,.tbl td{padding:9px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:6px 0 20px}
+.cards a{display:flex;flex-direction:column;gap:4px;border:2px solid var(--edge);border-radius:10px;padding:12px 14px;text-decoration:none;background:var(--field);box-shadow:3px 3px 0 var(--sh);position:relative;top:0;left:0;transition:top .2s var(--out),left .2s var(--out),box-shadow .2s var(--out)}
+.cards a b{font:700 12px var(--font-ui)}
 .cards a span{font-size:13.5px;color:var(--muted);line-height:1.4}
-@media (hover:hover){.cards a:hover{box-shadow:var(--hard);transform:translate(-2px,-2px)}}
-
+@media (hover:hover){.cards a:hover{top:-2px;left:-2px;box-shadow:5px 5px 0 var(--sh)}}
+.btn.try{margin:2px 0 14px;height:44px;box-shadow:3px 3px 0 var(--sh)}
 /* live demos */
-.demo{margin:6px 0 20px;border:2px solid var(--ink);box-shadow:var(--hard);background:var(--field)}
-.demo-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);font:700 10.5px var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
-.demo-head::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
-.demo-head span{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:none}
+.demo{margin:8px 0 20px;border:2px solid var(--edge);border-radius:var(--r);box-shadow:4px 4px 0 var(--sh);background:var(--field);overflow:hidden}
+.demo-head{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-bottom:2px solid var(--hairbg);font:700 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
+.demo-head::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.demo-head span{margin-left:auto;color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none}
 .stagebox{position:relative;height:340px}
-.stagebox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--paper)}
+.stagebox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--paper);opacity:0;transition:opacity .35s var(--out)}
+.stagebox iframe.live{opacity:1}
 .demo.tall .stagebox{height:430px}
-.start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:16px;text-align:center;background:repeating-linear-gradient(-45deg,var(--paper-2) 0 12px,var(--field) 12px 24px);border:0;width:100%;color:var(--ink);font:inherit;cursor:pointer}
-.start b{font:700 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:9px 14px;display:inline-flex;gap:8px;align-items:center}
+.start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:16px;text-align:center;border:0;width:100%;color:var(--ink);font:inherit;cursor:pointer;background-color:var(--paper);background-image:radial-gradient(var(--hair) 1px,transparent 1.2px);background-size:18px 18px}
+.start b{display:inline-flex;gap:8px;align-items:center;height:44px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--field);font:700 12.5px var(--font-ui);box-shadow:3px 3px 0 var(--accent);transition:transform .2s var(--spring)}
+@media (hover:hover){.start:hover b{transform:translate(-2px,-2px)}}
+.start:active b{transform:scale(.95)}
 .start small{font-size:14px;color:var(--muted);max-width:44ch}
-.controls{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:2px solid var(--ink)}
-.controls button{height:30px;padding:0 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:500 10.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.controls button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.controls button:disabled{opacity:.35;cursor:default}
-.controls .lbl{font:700 10px var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}
-.demo p.how{margin:0;padding:8px 12px;border-top:1px solid var(--hair);font-size:14px;color:var(--muted)}
-
-.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.crew-card{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px solid var(--ink);background:var(--field);padding:14px 8px}
-@media (max-width:640px){.crew{grid-template-columns:1fr 1fr}}
-.crew-card img{border:0!important;background:none!important;width:96px;height:96px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:2px solid var(--hairbg)}
+.controls button{height:34px;padding:0 12px;border:2px solid var(--edge);border-radius:8px;background:var(--field);color:var(--ink);font:700 11.5px var(--font-ui);cursor:pointer;transition:background .2s,color .2s,transform .2s var(--spring)}
+.controls button[aria-pressed="true"]{background:var(--ink);color:var(--field)}
+.controls button:active:not(:disabled){transform:scale(.94)}
+.controls button:disabled{opacity:.4;cursor:default}
+.controls .lbl{font:700 10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}
+.demo p.how{margin:0;padding:10px 14px;border-top:2px solid var(--hairbg);font-size:14px;color:var(--muted)}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.crew-card{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px solid var(--edge);border-radius:10px;background:var(--paper);padding:14px 8px}
+.crew-card img{border:0!important;background:none!important;width:96px;height:96px;border-radius:8px}
 .crew-card b{overflow-wrap:anywhere;font-family:var(--font-display);font-weight:400;font-size:19px;letter-spacing:-.02em}
-.crew-card .role{font:700 10px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.crew-card .role{font:700 10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .crew-card .idea{font-size:13px;color:var(--muted);line-height:1.35}
-.crew-thanks{display:flex;align-items:center;gap:14px}.crew-thanks img{flex:none}
-@media (max-width:900px){
-  .wrap{grid-template-columns:minmax(0,1fr)}
-  nav.toc{position:fixed;left:0;top:calc(56px + env(safe-area-inset-top,0px));bottom:0;height:auto;width:min(320px,86vw);z-index:15;background:var(--paper);transform:translateX(-104%);transition:transform .2s ease;border-right:3px solid var(--ink)}
-  nav.toc.open{transform:none}
-  .menu-btn{display:inline-flex}
-  .brand span{display:none}
-  .find{max-width:none}
-  .top .open-app span{display:none}
-  article{margin-left:0}
-  .stagebox{height:300px}.demo.tall .stagebox{height:380px}
+.crew-thanks{align-items:center;gap:14px}.crew-thanks img{flex:none;border-radius:8px}
+/* right rail */
+.otp{position:sticky;top:90px;display:flex;flex-direction:column;gap:16px}
+.otp nav{padding:6px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 260px);overflow:auto}
+.otp a.ri{min-height:32px;font-size:12px;padding:5px 10px}
+.otp .btn{height:46px;box-shadow:4px 4px 0 var(--sh)}
+#otpList:empty+.none{display:block}.otp .none{display:none;padding:8px 10px;color:var(--muted);font-size:12px}
+.tocb{display:none}
+@media (max-width:1280px){.hb{grid-template-columns:240px minmax(0,1fr)}.otp{display:none}}
+@media (max-width:1000px){
+  .hb{grid-template-columns:minmax(0,1fr);padding-top:4px}
+  nav.toc{position:fixed;left:16px;top:calc(78px + env(safe-area-inset-top,0px));bottom:16px;max-height:none;width:min(320px,86vw);z-index:18;opacity:0;visibility:hidden;transform:translateX(-12px);transition:opacity .15s,transform .25s var(--out),visibility 0s .25s}
+  nav.toc.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .35s var(--spring),visibility 0s}
+  .tocb{display:inline-flex;position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:17;height:48px}
+  .find{flex:1 1 auto}.find kbd{display:none}
+  .tbi .sp{display:none}
 }
-@media (max-width:520px){.top .open-app{padding:0 9px}}
-@media (prefers-reduced-motion: reduce){nav.toc{transition:none}.cards a{transition:none}}
+@media (max-width:640px){article{padding:22px 18px}.stagebox{height:300px}.demo.tall .stagebox{height:380px}.crew{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tbi .find{order:5;flex-basis:100%}.tbi{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header class="top">
-  <button class="btn menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false" aria-label="Contents"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--red)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg><b>SNDT</b><span>Handbook</span></a>
-  <label class="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><input id="q" type="search" placeholder="Search the handbook" autocomplete="off" aria-label="Search the handbook"></label>
-  <a class="btn acc open-app" id="openApp" href="/app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg><span>Open SNDT</span></a>
-</header>
-<div class="wrap">
-<nav class="toc" id="toc" aria-label="Contents"><div class="results" id="results" hidden></div><div id="tocList"></div></nav>
+<!--site:top--><header class="tb"><div class="wrap tbi"><a class="fl logo in" href="/" aria-label="SNDT home page" title="Home page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--accent)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg><span class="wm" aria-hidden="true">SNDT</span></a><nav class="fl navp in d1" aria-label="Site"><a class="nl" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nl" href="/handbook/" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Handbook</span></a><a class="nl" href="/changelog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changelog</span></a><a class="nl" href="/trains/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"/></svg><span>Trains</span></a></nav><label class="fl find in d2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search the handbook" autocomplete="off" aria-label="Search the handbook"><kbd>/</kbd></label><div class="sp"></div><div class="fl acts in d2"><button class="ib" id="themeBtn" type="button" aria-label="Dark mode" aria-pressed="false" title="Light or dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ib menu-b" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="btn red" id="openApp" href="/app/" aria-label="Open the editor"><span>Open the editor</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></header><nav class="fl mnav" id="mnav" aria-label="Site"><a class="nl" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nl" href="/handbook/" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Handbook</span></a><a class="nl" href="/changelog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changelog</span></a><a class="nl" href="/trains/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"/></svg><span>Trains</span></a></nav><!--/site:top-->
+<div class="hb">
+<nav class="toc fl" id="toc" aria-label="Contents"><div class="results" id="results" hidden></div><div id="tocList"></div></nav>
 <main id="main">
 
 <article id="start" data-group="Start here">
@@ -647,7 +612,7 @@ td:first-child{white-space:nowrap;font-weight:600}
   <h3>My map is gone</h3><p>Maps are saved in the browser they were made in. Check the maps menu, use the same browser and device, and import a JSON backup if you have one.</p>
   <h3>Fetch map fails for my MTR server</h3><p>Fetching works on sndt.cc. Elsewhere, open the server's <code>/mtr/api/map/stations-and-routes</code> address, copy everything and paste it into the dialog.</p>
   <h3>What changed in the last update?</h3><p>After an update SNDT shows a short <b>What's new</b> list once; Help → What's new opens it again. Every version since 1.0 is on the <a href="https://sndt.cc/changelog/">changelog page</a> (idea by Plentk).</p>
-  <h3>The tutorial</h3><p>Help → Tutorial walks you through everything on your own map, with steps that wait for you to try things. Chapters: Basics, Lines and tracks, Stations and labels, Map look, Timeline, Sharing and more.</p>
+  <h3>The tutorial</h3><p>Tutorial in the ⋯ menu (☰ on phones) walks you through everything on your own map, with steps that wait for you to try things. Chapters: Basics, Lines and tracks, Stations and labels, Map look, Timeline, Sharing, and Settings and help.</p>
 </article>
 
 <article id="creators" data-group="Help">
@@ -658,45 +623,69 @@ td:first-child{white-space:nowrap;font-weight:600}
 </article>
 
 </main>
+<aside class="otp" aria-label="On this page"><div class="fl rail" style="position:static;max-height:none"><div class="hd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>On this page</div><nav id="otpList"></nav><div class="none">This part has no sections.</div></div><a class="btn red" id="tryApp" href="/app/">Try it in SNDT<svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
 </div>
 
+<button class="btn tocb fl" id="tocBtn" type="button" aria-controls="toc" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Contents</button>
+<!--site:foot--><div class="wrap"><footer class="fl foot rise"><a class="logo" href="/" aria-label="SNDT home page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--accent)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg></a><div><b style="font-size:13px">SNDT</b><br><small>v1.1.0.1 · free and open source · AGPL-3.0</small></div><div class="sp"></div><nav class="flinks" aria-label="More"><a href="/privacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Privacy</a><a href="/terms"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Terms</a><a href="https://discord.gg/jTycUK7Uvs" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discord</a><a href="https://github.com/spectravv/SNDT" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>GitHub</a><a href="https://crowdin.com/project/sndt-cc" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>Translate</a><a href="https://ko-fi.com/spectra_vv" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Ko-fi</a></nav></footer></div><!--/site:foot-->
 <script>
 (() => {
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // the app sits one level up: sndt.cc/handbook/ → sndt.cc/
 const APP=new URL('/app/',location.href).href;
-$('#openApp').href=APP;$$('[data-app]').forEach(a=>a.href=APP+a.dataset.app);
+$('#openApp').href=APP;$('#tryApp').href=APP;$$('[data-app]').forEach(a=>a.href=APP+a.dataset.app);
 // inside a frame (like the preview) new tabs are blocked, so these links open in place
 if((()=>{try{return window.top!==window}catch(e){return true}})())$$('a[target="_blank"]').forEach(a=>{a.removeAttribute('target');a.removeAttribute('rel')});
 
 /* contents: built from the articles and their h3 sections */
 const arts=$$('main article');let groups='',last='';
-for(const a of arts){const g=a.dataset.group;if(g!==last){groups+=`<h4>${g}</h4>`;last=g}
+const GI={'Start here':'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z','Drawing':'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3','Tracks':'M4 19h4l8-14h4M6 19a2 2 0 1 0 0 .01M18 5a2 2 0 1 0 0 .01',
+  'The map':'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14','Timeline':'M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4','Sharing':'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
+  'Help':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01'};
+for(const a of arts){const g=a.dataset.group;if(g!==last){groups+=`<h4>${GI[g]?`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${GI[g]}"/></svg>`:''}${g}</h4>`;last=g}
   const h=a.querySelector('h2,h1');groups+=`<a href="#${a.id}" data-id="${a.id}">${a.id==='start'?'Welcome':h.textContent}</a>`;
   a.querySelectorAll('h3').forEach((h3,i)=>{if(!h3.id)h3.id=a.id+'-'+i;})}
 $('#tocList').innerHTML=groups;
 const tocLinks=$$('#tocList a');
-const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){tocLinks.forEach(l=>l.classList.toggle('on',l.dataset.id===e.target.id))}},{rootMargin:'-70px 0px -70% 0px'});
-arts.forEach(a=>spy.observe(a));
+// the article at the top of the screen: marked in the contents, its sections listed on the right
+const otp=$('#otpList');let curArt='';
+function setArt(id){if(id===curArt)return;curArt=id;tocLinks.forEach(l=>l.classList.toggle('on',l.dataset.id===id));
+  const on=tocLinks.find(l=>l.dataset.id===id);if(on&&toc.scrollHeight>toc.clientHeight){const r=on.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.top<t.top+40||r.bottom>t.bottom-20)toc.scrollTo({top:on.offsetTop-toc.clientHeight/3,behavior:'smooth'})}
+  const art=document.getElementById(id);if(!otp||!art)return;
+  otp.innerHTML=[...art.querySelectorAll('h3')].map(h=>{const t=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()||h.textContent.trim();return `<a class="ri" href="#${h.id}">${esc(t)}</a>`}).join('');
+  otp.querySelectorAll('a').forEach((a,i)=>a.style.animation=`rowIn .35s var(--out) ${i*.03}s backwards`)}
+// one reading line just under the top bar, shared by both lists (it used to be 30–35% down the screen, so on a tall
+// screen a jump to an article marked its 2nd question); at the very bottom the last article/question on screen wins
+const LINE=130;
+let artQ=0;function artSpy(){artQ=0;const H=document.documentElement.scrollHeight,end=H>innerHeight+40&&innerHeight+scrollY>=H-4;
+  let cur=arts[0];for(const a of arts){const t=a.getBoundingClientRect().top;if(t<=LINE||end&&t<innerHeight*.6)cur=a}setArt(cur.id);
+  if(otp){const hs=[...otp.querySelectorAll('a')].map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]).filter(p=>p[1]);let c=null;
+    for(const p of hs){const t=p[1].getBoundingClientRect().top;if(t<=LINE+40||end&&t<innerHeight*.8)c=p[0]}
+    if(!c&&hs.length&&hs[0][1].getBoundingClientRect().top<innerHeight*.6)c=hs[0][0];
+    hs.forEach(p=>p[0].classList.toggle('on',p[0]===c))}}
+addEventListener('scroll',()=>{if(!artQ)artQ=requestAnimationFrame(artSpy)},{passive:true});
+const spy={observe(){}};
+arts.forEach(a=>spy.observe(a));setTimeout(artSpy,0);
 // phones: contents in a drawer
-const toc=$('#toc'),mb=$('#menuBtn');
+const toc=$('#toc'),mb=$('#tocBtn');
 mb.addEventListener('click',()=>{const o=!toc.classList.contains('open');toc.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)});
-toc.addEventListener('click',e=>{if(e.target.closest('a')&&window.innerWidth<=900){toc.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+toc.addEventListener('click',e=>{if(e.target.closest('a')&&window.innerWidth<=1000){toc.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{if(toc.classList.contains('open')&&!e.target.closest('#toc,#tocBtn,#q')){toc.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 /* search: every article and section, matched word by word */
 const sections=[];
 for(const a of arts){const t=a.querySelector('h2,h1').textContent;if(a.id==='start')continue;
   sections.push({id:a.id,title:a.id==='start'?'Welcome':t,where:a.dataset.group,text:a.textContent});
   a.querySelectorAll('h3').forEach(h=>{let n=h.nextElementSibling,txt='';while(n&&n.tagName!=='H3'){txt+=' '+n.textContent;n=n.nextElementSibling}sections.push({id:h.id,title:h.textContent.replace(/(Simple|Advanced)$/,'').trim(),where:t,text:h.textContent+' '+txt})})}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const res=$('#results'),q=$('#q');
 function find(){const v=q.value.trim().toLowerCase(),words=v.split(/\s+/).filter(Boolean);if(!words.length){res.hidden=true;$('#tocList').hidden=false;return}
   const hits=sections.map(s=>{const T=s.title.toLowerCase(),X=s.text.toLowerCase();if(!words.every(w=>X.includes(w)||T.includes(w)))return null;
     return{s,sc:(T.includes(v)?20:0)+words.filter(w=>T.includes(w)).length*5+(s.id.includes('-')?1:0)}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,25);
   res.innerHTML=hits.map(({s})=>{const X=s.text.replace(/\s+/g,' '),i=X.toLowerCase().indexOf(words[0]),snip=i<0?'':X.slice(Math.max(0,i-30),i+70);
     return `<a href="#${s.id}">${esc(s.title)}<small>${esc(s.where)}${snip?' · …'+esc(snip).replace(new RegExp(words[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),m=>'<mark>'+m+'</mark>')+'…':''}</small></a>`}).join('')||'<a>Nothing found. Try fewer words.</a>';
-  res.hidden=false;$('#tocList').hidden=true;if(window.innerWidth<=900){toc.classList.add('open');mb.setAttribute('aria-expanded','true')}}
+  res.hidden=false;$('#tocList').hidden=true;if(window.innerWidth<=1000){toc.classList.add('open');mb.setAttribute('aria-expanded','true')}}
 q.addEventListener('input',find);
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=res.querySelector('a[href]');if(a){location.hash=a.getAttribute('href');q.blur()}}if(e.key==='Escape'){q.value='';find()}});
 document.addEventListener('keydown',e=>{if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&document.activeElement!==q){e.preventDefault();q.focus()}});
@@ -731,10 +720,13 @@ function startDemo(fig){const D=DEMOS[fig.dataset.demo];if(!D)return;const box=f
   const fr=document.createElement('iframe');fr.title='Live SNDT demo: '+fig.querySelector('.demo-head').firstChild.textContent;fr.src=APP+'?embed=1#embed';fr.loading='eager';
   box.innerHTML='';box.appendChild(fr);fig._frame=fr;
   const send=m=>{try{fr.contentWindow.postMessage(m,'*')}catch(e){}};fig._send=send;
-  window.addEventListener('message',e=>{if(e.source!==fr.contentWindow||!e.data||e.data.sndt!=='ready')return;send({sndt:'load',map:D.map(),tool:D.tool,mode:D.mode||'simple',panel:!!D.panel,pane:D.pane,select:D.select,lane:!!D.lane})});
+  window.addEventListener('message',e=>{if(e.source!==fr.contentWindow||!e.data||e.data.sndt!=='ready')return;send({sndt:'load',map:D.map(),tool:D.tool,mode:D.mode||'simple',panel:!!D.panel,pane:D.pane,select:D.select,lane:!!D.lane});
+    // the frame stays hidden until the demo map and layout are in (it used to flash the full editor first)
+    setTimeout(()=>fr.classList.add('live'),180)});
+  setTimeout(()=>fr.classList.add('live'),8000);
   fig.querySelectorAll('.controls button').forEach(b=>b.disabled=false)}
 for(const fig of $$('.demo')){const D=DEMOS[fig.dataset.demo];if(!D)continue;const box=fig.querySelector('.stagebox');
-  box.innerHTML=`<button class="start" type="button"><b>▶ Start live demo</b><small>${esc(fig.querySelector('.how')?fig.querySelector('.how').textContent:'Runs the real SNDT here, on a small example map.')}</small></button>`;
+  box.innerHTML=`<button class="start" type="button"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path d="M7 4l13 8-13 8z"/></svg>Start live demo</b><small>${esc(fig.querySelector('.how')?fig.querySelector('.how').textContent:'Runs the real SNDT here, on a small example map.')}</small></button>`;
   box.querySelector('.start').addEventListener('click',()=>startDemo(fig));
   const c=fig.querySelector('.controls');if(c&&D.controls){c.innerHTML=D.controls.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${!!o.on}" disabled>${esc(o.label)}</button>`).join('');
     c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!fig._send)return;const o=D.controls[+b.dataset.i];fig._send(o.msg);if(o.fit)setTimeout(()=>fig._send({sndt:'fit'}),60);c.querySelectorAll('button').forEach(x=>{if(D.controls[+x.dataset.i].group===o.group)x.setAttribute('aria-pressed',x===b)})})}}

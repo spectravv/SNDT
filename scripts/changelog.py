@@ -2,7 +2,9 @@
    usage: python3 scripts/changelog.py site/changelog/index.html
    The changelogs use a small part of Markdown: '# title', '## section', '- item' (two spaces before '-' for a sub-item), **bold**, `code`
    and plain paragraphs; that is all this converts."""
-import glob, html, os, re, sys
+import glob, html, os, re, sys, importlib.util
+_spec = importlib.util.spec_from_file_location('sitechrome', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sitechrome.py'))
+sc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(sc)
 
 def vkey(path):
     v = os.path.basename(os.path.dirname(path)).lstrip('v')
@@ -14,11 +16,30 @@ def inline(t):
     t = re.sub(r'`(.+?)`', r'<code>\1</code>', t)
     return t
 
+ICON_FOR = [('🐞', 'bug'), ('🛠', 'wrench'), ('🔢', 'tag'), ('🛤', 'route'), ('🚇', 'strip'), ('✏', 'pencil'), ('📱', 'phone'), ('🎨', 'palette'),
+            ('🚉', 'pin'), ('🔗', 'link'), ('📍', 'pin'), ('🇺', 'flag'), ('🇷', 'flag'), ('🇬', 'flag'), ('📜', 'doc'), ('🗺', 'map'), ('✋', 'layers'),
+            ('📖', 'book'), ('🔤', 'type'), ('⚡', 'zap'), ('💜', 'heart'), ('🖼', 'box'), ('🏠', 'home'), ('☁', 'db')]
+WORD_ICON = {'fixes': 'wrench', 'help': 'book', 'drawing': 'pencil', 'look and feel': 'palette', 'faster': 'zap'}
+EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\U0001F1E6-\U0001F1FF]+')
+
+def heading(t):
+    """'🛤️ Lines first (new!)' -> icon key, 'Lines first', is_new"""
+    icon = next((k for e, k in ICON_FOR if t.startswith(e)), None)
+    name = EMOJI.sub('', t).strip()
+    new = bool(re.search(r'\(new!?\)\s*$', name, re.I))
+    name = re.sub(r'\s*\(new!?\)\s*$', '', name, flags=re.I)
+    return icon or WORD_ICON.get(name.lower(), 'spark'), name, new
+
 def convert(md, vid):
-    out, depth = [], 0          # depth: how many <ul> are open
+    """One version's notes: an intro (text before the first '##'), then a block per '##' section with its icon."""
+    out, depth, open_sec = [], 0, False
     def close(to=0):
         nonlocal depth
         while depth > to: out.append('</ul>'); depth -= 1
+    def end_sec():
+        nonlocal open_sec
+        close()
+        if open_sec: out.append('</div></div>'); open_sec = False
     for line in md.splitlines():
         if not line.strip(): close(); continue
         m = re.match(r'^(\s*)- (.*)', line)
@@ -28,25 +49,39 @@ def convert(md, vid):
             else: close(want)
             out.append(f'<li>{inline(m.group(2))}</li>'); continue
         close()
-        if line.startswith('# '): out.append(f'<h2 id="{vid}"><a href="#{vid}">{inline(line[2:])}</a></h2>')
-        elif line.startswith('## '): out.append(f'<h3>{inline(line[3:])}</h3>')
+        if line.startswith('# '): continue
+        if line.startswith('## '):
+            end_sec()
+            k, name, new = heading(line[3:].strip())
+            out.append(f'<div class="cs"><span class="tile sm">{sc.ic(k)}</span><div class="cb"><h3>{inline(name)}{" <span class=\"tag new\">New</span>" if new else ""}</h3>')
+            open_sec = True
         else: out.append(f'<p>{inline(line.strip())}</p>')
-    close()
+    end_sec()
     return '\n'.join(out)
 
 def build(out_path, since=(1, 0)):
-    """The page: every version since v1.0 as a list, newest first and open, the others closed until clicked (#v1-0-6 opens that one)."""
+    """The page: every version since v1.0 as a card, newest first and open, the others closed until clicked (#v1-0-6 opens that one)."""
     files = [f for f in sorted(glob.glob('releases/v*/CHANGELOG.md'), key=vkey, reverse=True) if tuple(vkey(f)[:2]) >= since]
+    if not files:
+        # releases/ is gitignored: a deploy from a fresh checkout or worktree has no changelogs and would publish an empty page
+        sys.exit('changelog.py: no releases/v*/CHANGELOG.md found (releases/ is gitignored; build from the main folder). Nothing written.')
     parts, side = [], []
     for n, f in enumerate(files):
         vid = 'v' + '-'.join(str(x) for x in vkey(f))
         name = os.path.basename(os.path.dirname(f))
         md = open(f, encoding='utf-8').read().strip().splitlines()
         title = md[0][2:].strip() if md and md[0].startswith('# ') else name
-        sub = re.sub(r'^SNDT\s+v[\d.]+\s*(—|changelog:)?\s*', '', title, flags=re.I)
-        side.append(f'<a href="#{vid}">{html.escape(name)}</a>')
-        parts.append(f'<details id="{vid}"{" open" if n == 0 else ""}><summary><span class="v">{html.escape(name)}</span><span class="t">{inline(sub)}</span></summary><div class="body">{convert(chr(10).join(md[1:]), vid)}</div></details>')
-    page = TEMPLATE.replace('{{BODY}}', '\n'.join(parts)).replace('{{SIDE}}', '\n'.join(side))
+        sub = re.sub(r'^SNDT\s+v[\d.]+\s*(—|changelog:)?\s*', '', title, flags=re.I).strip()
+        sub = re.sub(r'^\((.*)\)$', r'\1', sub)
+        sub = sub[:1].upper() + sub[1:]
+        latest = '<span class="tag new">Latest</span>' if n == 0 else ''
+        side.append(f'<a class="ri" href="#{vid}">{html.escape(name)}</a>')
+        parts.append(f'<details class="fl fold ver{" rise" if n > 2 else ""}" id="{vid}"{" open" if n == 0 else ""}><summary><span class="v">{html.escape(name)}</span>'
+                     f'<span class="t"><b>{inline(sub)}</b>{latest}</span><span class="ib chev">{sc.ic("chev")}</span></summary>'
+                     f'<div class="fold-b"><div class="body prose">{convert(chr(10).join(md[1:]), vid)}</div></div></details>')
+    latest_name = os.path.basename(os.path.dirname(files[0]))
+    page = TEMPLATE.replace('{{BODY}}', '\n'.join(parts)).replace('{{SIDE}}', '\n'.join(side)).replace('{{LATEST}}', html.escape(latest_name)).replace('{{LATESTID}}', 'v' + '-'.join(str(x) for x in vkey(files[0])))
+    page = sc.fill(page, 'changelog')
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     open(out_path, 'w', encoding='utf-8').write(page)
     print('wrote', out_path, len(files), 'versions')
@@ -55,80 +90,62 @@ TEMPLATE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SNDT changelog</title>
 <meta name="description" content="Everything that changed in SNDT, version by version.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%230b0b0b' stroke-width='1.8'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<!--site:head--><!--/site:head-->
 <style>
-:root{--paper:#efede7;--ink:#0b0b0b;--muted:#55524c;--red:#e61919;--line:#0b0b0b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--ink:#efede7;--muted:#a8a49c;--red:#ff2a2a;--line:#efede7}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:1040px;margin:0 auto;padding:40px 16px 80px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:48px;align-items:start}
-.side{position:sticky;top:24px;border-left:3px solid var(--line);padding-left:16px}
-.side p{font:700 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 10px}
-.side nav{display:flex;flex-direction:column}
-.side a{font:15px/1 'Archivo Black',sans-serif;letter-spacing:-.01em;text-decoration:none;padding:7px 0;color:var(--muted)}
-.side a:hover,.side a.on{color:var(--ink)}
-.side a.on::before{content:'';display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px;vertical-align:2px}
-@media (max-width:760px){.cols{grid-template-columns:1fr;gap:20px}.side{position:static;order:-1;border-left:0;border-top:3px solid var(--line);padding:10px 0 0}.side nav{flex-direction:row;flex-wrap:wrap;gap:4px 14px}}
-a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-.top{display:flex;align-items:center;gap:10px;text-decoration:none}
-.top svg{width:32px;height:32px}
-.top b{font:24px/1 'Archivo Black',sans-serif;letter-spacing:-.04em}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
-.open{font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:2px solid var(--line);padding:10px 14px;box-shadow:3px 3px 0 var(--line)}
-.kick{font:700 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
-.kick::before{content:'// ';color:var(--red)}
-h1{font:clamp(34px,7vw,56px)/1 'Archivo Black',sans-serif;letter-spacing:-.03em;margin:0 0 14px}
-.lede{color:var(--muted);margin:0 0 24px}
-.list{border-top:3px solid var(--line)}
-details{border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
-summary{display:flex;align-items:baseline;gap:14px;padding:16px 4px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';margin-left:auto;font:22px/1 'Archivo Black',sans-serif;color:var(--red)}
-details[open] summary::after{content:'−'}
-summary:hover .t{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
-.v{font:22px/1 'Archivo Black',sans-serif;letter-spacing:-.02em;min-width:5.2em}
-.t{color:var(--muted)}
-.body{padding:0 4px 20px}
-.body h3:first-child{margin-top:4px}
-h3{font:600 18px/1.3 Figtree,sans-serif;margin:22px 0 4px}
-ul{padding-left:20px;margin:4px 0}
-li{margin:4px 0}
-code{font:14px 'JetBrains Mono',monospace}
-footer{margin-top:56px;color:var(--muted);font-size:14px}
+.ver>summary{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;border-radius:calc(var(--r) - 2px);transition:background .2s}
+@media (hover:hover){.ver>summary:hover{background:var(--hairbg)}}
+.ver[open]>summary{border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0}
+.ver .v{font:22px/1 var(--font-display);letter-spacing:-.03em;min-width:108px}
+.ver .t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ver .t b{font-size:14px}
+.fold-b{overflow:hidden}
+.ver .body{padding:0 18px 8px}
+.ver .body>p{margin:14px 0}
+.cs{display:flex;gap:14px;padding:14px 0;border-top:2px solid var(--hairbg)}
+.cs .tile{margin-top:2px}
+.cb{flex:1;min-width:0}
+.cb h3{display:flex;align-items:center;gap:10px;font:700 13px var(--font-ui);margin:6px 0 6px}
+.cb ul{margin:0;padding-left:18px;font-size:15px;line-height:1.6}
+.cb ul ul{margin:4px 0}
+.cb p{margin:0 0 8px;font-size:15px}
+.latest{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none}
+.latest small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.latest b{font-size:15px}
+.vers{display:flex;flex-direction:column;gap:16px}
+@media (max-width:1000px){.cols>aside .rail nav{flex-direction:row;flex-wrap:wrap}.cols>aside{display:none}}
+@media (max-width:640px){.ver .v{min-width:0;font-size:19px}.ver>summary{padding-left:14px}.ver .body{padding:0 14px 6px}.cs{gap:10px}}
 </style>
 </head>
 <body>
-<main>
-<div class="bar"><a class="top" href="/" aria-label="SNDT home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--red)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg><b>SNDT</b></a><a class="open" href="/app/">Open the editor</a></div>
-<p class="kick">Changelog</p>
-<h1>What changed.</h1>
-<p class="lede">Every SNDT version since 1.0, newest first. Click a version to see what it brought.</p>
+<!--site:top--><!--/site:top-->
+<main class="wrap">
+<div class="phead" style="flex-direction:row;align-items:flex-end;flex-wrap:wrap;gap:24px">
+<div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<span class="kick in">""" + sc.ic('history') + """Changelog</span>
+<h1 class="hero-h in d1">What changed.</h1>
+<p class="lede in d2" style="max-width:46ch">Every SNDT version since 1.0, newest first. Open a version to see what it brought.</p></div>
+<a class="fl lift latest in d3" href="#{{LATESTID}}"><span class="tile red">""" + sc.ic('spark') + """</span><span><small>Latest</small><b>{{LATEST}}</b></span></a>
+</div>
 <div class="cols">
-<div class="list">
+<aside class="in d2"><div class="fl rail" data-spy><div class="hd">""" + sc.ic('layers') + """Versions</div><nav aria-label="Versions">
+{{SIDE}}
+</nav></div></aside>
+<div class="main vers">
 {{BODY}}
 </div>
-<aside class="side" aria-label="Versions"><p>Versions</p><nav>
-{{SIDE}}
-</nav></aside>
 </div>
+</main>
+<!--site:foot--><!--/site:foot-->
 <script>
 // a link like sndt.cc/changelog/#v1-0-6 opens that version and scrolls to it
-function mark(){document.querySelectorAll('.side a').forEach(a=>{const d=document.getElementById(a.getAttribute('href').slice(1));a.classList.toggle('on',!!(d&&d.open))})}
-function openHash(){const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}mark()}
-openHash();addEventListener('hashchange',openHash);document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',mark));
+function openHash(){const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.classList.add('seen');d.scrollIntoView({block:'start'})}}
+openHash();addEventListener('hashchange',openHash);
 </script>
-<footer><a href="/">Home</a> · <a href="/handbook/">Handbook</a> · <a href="https://discord.gg/jTycUK7Uvs" rel="noopener">Suggest something on Discord</a></footer>
-</main>
 </body>
 </html>
 """
-
 if __name__ == '__main__':
     build(sys.argv[1] if len(sys.argv) > 1 else 'site/changelog/index.html')

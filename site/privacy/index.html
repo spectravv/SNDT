@@ -2,75 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SNDT privacy</title>
 <meta name="description" content="What SNDT keeps about you, why, and how to delete it.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%230b0b0b' stroke-width='1.8'/%3E%3C/svg%3E">
+<!--site:head-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23232322'/%3E%3Cpath d='M5 21H12L20 13H28' fill='none' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M5 17V25' stroke='%23efede7' stroke-width='3.2'/%3E%3Cpath d='M19 3V29' fill='none' stroke='%23e61919' stroke-width='3.2'/%3E%3Ccircle cx='19' cy='14' r='3.7' fill='%23efede7' stroke='%23232322' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#efede7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1b" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('sndt:theme')==='dark'?'dark':'light',r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.setAttribute('data-dark','')}catch(e){}</script>
+<script src="/site.js" defer></script>
+<!--/site:head-->
 <style>
-:root{--paper:#efede7;--ink:#0b0b0b;--muted:#55524c;--red:#e61919;--line:#0b0b0b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--ink:#efede7;--muted:#a8a49c;--line:#efede7}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
-a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:28px;text-decoration:none}
-.top svg{width:32px;height:32px}
-.top b{font:24px/1 'Archivo Black',sans-serif;letter-spacing:-.04em}
-h1{font:clamp(30px,6vw,44px)/1.05 'Archivo Black',sans-serif;letter-spacing:-.03em;margin:0 0 6px}
-h2{font:20px/1.2 'Archivo Black',sans-serif;letter-spacing:-.02em;margin:34px 0 8px;padding-top:14px;border-top:3px solid var(--line)}
-.sub{color:var(--muted);margin:0 0 20px}
-.lead{font-size:18px}
-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
-th{font-weight:700}
-ul{padding-left:20px}
-li{margin:4px 0}
-.box{border:2px solid var(--line);padding:12px 14px;margin:14px 0}
+.rules{display:flex;flex-direction:column;gap:8px;margin:4px 0 16px}
+.rules>div{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--hairbg);border-radius:10px}
+.rules>div>span:last-child{padding-top:4px}
+.doc a{font-weight:600}
 </style>
 </head>
 <body>
-<main>
-<a class="top" href="/" aria-label="SNDT home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0b0b0b"/><path d="M5 21H12L20 13H28" fill="none" stroke="#efede7" stroke-width="3.2"/><path d="M5 17V25" stroke="#efede7" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="#e61919" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="#efede7" stroke="#0b0b0b" stroke-width="1.8"/></svg><b>SNDT</b></a>
-<h1>Privacy</h1>
-<p class="sub">Last updated 12 November 2026</p>
-
-<p class="lead">SNDT works without an account, and then nothing about you leaves your browser. If you sign in, SNDT keeps as little as it can: your email address and the maps you save. It never sees or stores a password.</p>
-
-<h2>Without an account</h2>
+<!--site:top--><header class="tb"><div class="wrap tbi"><a class="fl logo in" href="/" aria-label="SNDT home page" title="Home page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--accent)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg><span class="wm" aria-hidden="true">SNDT</span></a><nav class="fl navp in d1" aria-label="Site"><a class="nl" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nl" href="/handbook/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Handbook</span></a><a class="nl" href="/changelog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changelog</span></a><a class="nl" href="/trains/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"/></svg><span>Trains</span></a></nav><div class="sp"></div><div class="fl acts in d2"><button class="ib" id="themeBtn" type="button" aria-label="Dark mode" aria-pressed="false" title="Light or dark"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ib menu-b" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="btn red" id="openApp" href="/app/" aria-label="Open the editor"><span>Open the editor</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></header><nav class="fl mnav" id="mnav" aria-label="Site"><a class="nl" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nl" href="/handbook/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Handbook</span></a><a class="nl" href="/changelog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changelog</span></a><a class="nl" href="/trains/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"/></svg><span>Trains</span></a></nav><!--/site:top-->
+<main class="wrap">
+<div class="phead">
+<span class="kick in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Privacy</span>
+<h1 class="hero-h in d1">Privacy.</h1>
+<p class="lede in d2" style="max-width:58ch">SNDT works without an account, and then nothing about you leaves your browser. If you sign in, SNDT keeps as little as it can: your email address and the maps you save. It never sees or stores a password.</p>
+<span class="chip in d3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg>Last updated 12 November 2026</span>
+</div>
+<div class="glance"><div class="fl sm lift in d2"><span class="tile sm red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0"/></svg></span><div><b>No account needed</b><span>Without one, nothing about you leaves your browser.</span></div></div><div class="fl sm lift in d3"><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>No passwords</b><span>Sign in with Google or an email link.</span></div></div><div class="fl sm lift in d4"><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18 12 18c1.6 0 3-.4 4.3-1"/></svg></span><div><b>No tracking or ads</b><span>SNDT never sells or shares your data.</span></div></div></div>
+<div class="cols">
+<aside class="in d3"><div class="fl rail" data-spy><div class="hd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>On this page</div><nav aria-label="On this page"><a class="ri" href="#without-an-account"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0"/></svg><span>Without an account</span></a><a class="ri" href="#with-an-account"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg><span>With an account</span></a><a class="ri" href="#sharing-and-the-gallery"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Sharing and the gallery</span></a><a class="ri" href="#where-it-is-kept"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Where it is kept</span></a><a class="ri" href="#deleting-your-data"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg><span>Deleting your data</span></a><a class="ri" href="#your-rights"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Your rights</span></a><a class="ri" href="#changes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg><span>Changes</span></a></nav>
+<div style="padding:6px;border-top:2px solid var(--hairbg)"><a class="ri" href="/terms"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span>Terms</span><span class="n"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></aside>
+<article class="fl doc prose main in d4">
+<section id="without-an-account"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0"/></svg></span>Without an account</h2>
 <p>Your maps are saved in your own browser (its local storage), on your device only. SNDT doesn't send them anywhere, and there is no tracking or advertising.</p>
 <p>The page loads its fonts from Google Fonts, which means your browser asks Google's servers for them, the same as on most websites. If you use a live room to edit a map together with friends, the map and the changes go through SNDT's server for as long as the room is open.</p>
-
-<h2>With an account</h2>
+</section>
+<section id="with-an-account"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span>With an account</h2>
 <p>You can sign in with Google or with a link sent to your email. There are no passwords: Google checks your password itself, and an email link replaces one.</p>
-<table>
+<div class="tbl"><table>
 <tr><th>What SNDT keeps</th><th>Why</th></tr>
 <tr><td>Your email address</td><td>To sign you in and to recognise you on another device.</td></tr>
 <tr><td>An account number and the sign-in method (Google or email)</td><td>To tell accounts apart.</td></tr>
 <tr><td>The maps you save while signed in, with up to 5 earlier versions of each</td><td>So they open on every device you sign in on, and nothing is lost when two devices save at once.</td></tr>
 <tr><td>A nickname, if you choose one</td><td>Shown next to maps you put in the gallery.</td></tr>
 <tr><td>Sign-in times, and the network (IP) address you signed in from</td><td>Kept in the sign-in service's logs for security, and removed regularly.</td></tr>
-</table>
+</table></div>
 <p><b>What SNDT doesn't keep:</b> passwords, and the name and profile picture Google sends when you sign in (they are removed as soon as they arrive).</p>
-
-<h2>Sharing and the gallery</h2>
+</section>
+<section id="sharing-and-the-gallery"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>Sharing and the gallery</h2>
 <p>Your maps are private unless you share them. A map shared "with the link" can be opened by anyone who has that link, and isn't listed anywhere. A map you put in the gallery is visible to everyone, together with a picture of it and your nickname. You can make a map private again at any time; that turns its link off.</p>
 <p>If someone reports a shared map, the report (the reason they gave and their account number) is kept so it can be checked. A map that breaks the rules can be taken out of the gallery.</p>
-
-<h2>Where it is kept</h2>
+</section>
+<section id="where-it-is-kept"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Where it is kept</h2>
 <p>Accounts and maps are stored with <a href="https://supabase.com" rel="noopener">Supabase</a>, which runs SNDT's database and sign-in. Sign-in emails are sent by <a href="https://resend.com" rel="noopener">Resend</a> on SNDT's behalf; it gets only your email address and the sign-in link. Google is involved only if you choose to sign in with Google. None of them get your maps for any other purpose, and SNDT doesn't sell or share your data with anyone else.</p>
-
-<h2>Deleting your data</h2>
-<div class="box">In SNDT, open <b>Account</b> and choose <b>Delete my account and cloud maps</b>. Your account, email address, nickname, saved maps, their earlier versions and their gallery pictures are deleted straight away. Maps in your browser stay there until you delete them.</div>
+</section>
+<section id="deleting-your-data"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></span>Deleting your data</h2>
+<div class="box"><span class="tile sm red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></span><div>In SNDT, open <b>Account</b> and choose <b>Delete my account and cloud maps</b>. Your account, email address, nickname, saved maps, their earlier versions and their gallery pictures are deleted straight away. Maps in your browser stay there until you delete them.</div></div>
 <p>You can also just sign out: your maps stay in your account until you delete it.</p>
-
-<h2>Your rights</h2>
+</section>
+<section id="your-rights"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></span>Your rights</h2>
 <p>You can see what is stored (your maps are all in the app, and your email is shown under Account), take it with you (export any map as a JSON file), and delete it (above). If you have a question about your data, or want help with any of this, ask on the <a href="https://discord.gg/jTycUK7Uvs" rel="noopener">SNDT Discord</a>.</p>
-
-<h2>Changes</h2>
+</section>
+<section id="changes"><h2><span class="tile sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg></span>Changes</h2>
 <p>If this page changes in a way that matters, the change will be announced in SNDT's release notes and on Discord.</p>
+</section>
+</article>
+</div>
 </main>
+<!--site:foot--><div class="wrap"><footer class="fl foot rise"><a class="logo" href="/" aria-label="SNDT home page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--ink)"/><path d="M5 21H12L20 13H28" fill="none" stroke="var(--paper)" stroke-width="3.2"/><path d="M5 17V25" stroke="var(--paper)" stroke-width="3.2"/><path d="M19 3V29" fill="none" stroke="var(--accent)" stroke-width="3.2"/><circle cx="19" cy="14" r="3.7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/></svg></a><div><b style="font-size:13px">SNDT</b><br><small>v1.1.0.1 · free and open source · AGPL-3.0</small></div><div class="sp"></div><nav class="flinks" aria-label="More"><a href="/privacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Privacy</a><a href="/terms"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Terms</a><a href="https://discord.gg/jTycUK7Uvs" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discord</a><a href="https://github.com/spectravv/SNDT" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>GitHub</a><a href="https://crowdin.com/project/sndt-cc" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>Translate</a><a href="https://ko-fi.com/spectra_vv" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Ko-fi</a></nav></footer></div><!--/site:foot-->
 </body>
 </html>

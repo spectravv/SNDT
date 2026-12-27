@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 150">
+<!-- guides (ignored by the game): rails top y126, wheels stand on y120, floor y112, usual roof y42. Delete or keep, the game drops id="guide". -->
+<g id="guide" fill="none" stroke="#ff00ff" stroke-width="1" opacity=".6"><path d="M0 126H252" stroke-width="2"/><path d="M0 120H252" stroke-dasharray="4 4"/><path d="M0 112H252" stroke-dasharray="2 4"/><path d="M0 42H252" stroke-dasharray="4 4"/><path d="M0 0V150M252 0V150"/></g>
+<!-- SNDT cab car: 150 high, rails at y 126, cab faces left. LINE = the line's colour; rects with id "win..." are windows. -->
+<defs>
+<clipPath id="bcc">
+<path d="M0 106Q8 88 68 62Q100 46 136 44H252V112H12Q1 112 0 106z"/>
+</clipPath>
+</defs>
+<path d="M194.95999999999998 47l16-21 16 21M188.95999999999998 25h44" stroke="#aab1b8" stroke-width="2.500" fill="none"/>
+<path d="M0 106Q8 88 68 62Q100 46 136 44H252V112H12Q1 112 0 106z" fill="#e9ebed"/>
+<g clip-path="url(#bcc)">
+<rect x="0" y="92" width="252" height="20" fill="rgb(168,169,171)"/>
+<rect x="0" y="92" width="252" height="9" fill="LINE"/>
+</g>
+<path d="M54 70Q82 54 108 50l-4 18Q78 70 54 70z" fill="#15222e"/>
+<ellipse cx="20" cy="94" rx="8" ry="3" fill="#ffe9a3"/>
+<rect id="win1" x="126" y="54" width="17.5" height="26" rx="3" fill="#15222e"/>
+<rect id="win2" x="149.5" y="54" width="17.5" height="26" rx="3" fill="#15222e"/>
+<rect x="173" y="52" width="20" height="54" fill="LINE"/>
+<rect x="175" y="56" width="7" height="27" fill="#15222e"/>
+<rect x="184" y="56" width="7" height="27" fill="#15222e"/>
+<path d="M183 52v54" stroke="rgb(0,0,0)" stroke-width="1"/>
+<rect id="win3" x="199" y="54" width="17.5" height="26" rx="3" fill="#15222e"/>
+<rect id="win4" x="222.5" y="54" width="17.5" height="26" rx="3" fill="#15222e"/>
+<rect x="97" y="110" width="34" height="6" rx="2" fill="#3b4046"/>
+<circle cx="104" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<circle cx="124" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<rect x="192.16" y="110" width="34" height="6" rx="2" fill="#3b4046"/>
+<circle cx="199.16" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+<circle cx="219.16" cy="117" r="7.500" fill="#2a2e33" stroke="#7d848b" stroke-width="2"/>
+</svg>
