@@ -526,7 +526,7 @@ body:not(.adv) .adv-only{display:none!important}
 .cbx{display:flex;gap:6px;align-items:center;min-width:0}
 .cbx input{width:0;flex:1 1 0;min-width:28px;max-width:44px;height:46px;padding:0;text-align:center;font:700 20px var(--font-display);text-transform:uppercase;border:2px solid var(--ink);border-radius:var(--rr);background:var(--field);color:var(--ink);transition:border-color .15s,box-shadow .2s,transform .2s var(--spring)}
 .cbx input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
-.cbx input.pop{animation:cbPop .28s var(--spring)}
+.cbx input.cb-pop{animation:cbPop .28s var(--spring)}
 .cbx .cbx-sep{font-weight:700;color:var(--muted)}
 .cbx.full input{border-color:var(--ink);background:var(--paper-2)}
 .cbx.bad{animation:cbShake .4s}
@@ -5781,7 +5781,7 @@ function codeBoxes(host,inp,n,{sep=0,alpha=false,grow=0,focus=true,go}={}){const
   const add=()=>{const i=bs.length;if(sep&&i===sep){const d=document.createElement('span');d.className='cbx-sep';d.textContent='–';host.appendChild(d)}
     const b=document.createElement('input');b.type='text';b.inputMode=alpha?'text':'numeric';b.autocomplete=i?'off':'one-time-code';b.spellcheck=false;b.autocapitalize='characters';b.setAttribute('aria-label',String(i+1));host.appendChild(b);bs.push(b);wire(b);return b};
   const sync=()=>{inp.value=bs.map(b=>b.value).join('');host.classList.toggle('full',bs.every(b=>b.value))};
-  const fill=(start,str)=>{let i=start;for(const ch of String(str).toUpperCase()){if(!ok.test(ch))continue;if(i>=bs.length){if(grow&&bs.length<grow)add();else break}const b=bs[i];b.value=ch;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');i++}
+  const fill=(start,str)=>{let i=start;for(const ch of String(str).toUpperCase()){if(!ok.test(ch))continue;if(i>=bs.length){if(grow&&bs.length<grow)add();else break}const b=bs[i];b.value=ch;b.classList.remove('cb-pop');void b.offsetWidth;b.classList.add('cb-pop');i++}
     sync();if(i>=bs.length&&bs.every(b=>b.value)){bs[bs.length-1].focus();if(go&&!grow)go()}else bs[Math.min(i,bs.length-1)].focus()};
   function wire(b){
     b.addEventListener('input',()=>{const i=bs.indexOf(b),v=b.value;if(!v){sync();return}b.value='';fill(i,v)});
@@ -5792,7 +5792,7 @@ function codeBoxes(host,inp,n,{sep=0,alpha=false,grow=0,focus=true,go}={}){const
       else if(e.key==='Enter'){e.preventDefault();if(go)go()}
       else if(e.key.length===1&&b.value&&ok.test(e.key.toUpperCase())){e.preventDefault();fill(i+(i<bs.length-1?1:0),e.key);if(i===bs.length-1&&grow&&bs.length<grow)fill(bs.length,e.key)}});
     b.addEventListener('paste',e=>{e.preventDefault();fill(0,(e.clipboardData||window.clipboardData).getData('text'))});
-    b.addEventListener('focus',()=>setTimeout(()=>b.select(),0))}
+    b.addEventListener('focus',()=>setTimeout(()=>{if(document.activeElement===b)b.select()},0))}
   for(let i=0;i<n;i++)add();sync();if(focus)setTimeout(()=>bs[0].focus(),40);return{clear(){bs.forEach(b=>b.value='');sync();bs[0].focus()},bad(){host.classList.remove('bad');void host.offsetWidth;host.classList.add('bad')}}}
 /* ---------- floating UI helpers (2026-12) ---------- */
 // buttons that show only an icon take their hover name from their (translated) hidden label
